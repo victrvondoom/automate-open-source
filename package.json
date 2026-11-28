@@ -1,0 +1,16 @@
+{
+  "name": "open-meridian-of-code",
+  "version": "0.1.0",
+  "description": "Year-round open source contribution platform: skill matching, verified portfolios, mentorship, missions, project health and live rooms.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
+    "webhook:send": "node scripts/send-webhook.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "e2e": "node scripts/e2e.cjs"
+  }
+}
