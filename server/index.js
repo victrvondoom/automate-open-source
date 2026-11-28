@@ -120,16 +120,17 @@ export function createApp(opts = {}) {
     }
   }
 
-  const server = http.createServer((req, res) => {
+  const handle = (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     (url.pathname.startsWith('/api/') ? api(req, res, url) : serveStatic(req, res, url)).catch((e) => {
       console.error(e);
       if (!res.headersSent) send(res, 500, { error: { message: 'Something went wrong on our side.' } });
     });
-  });
+  };
+  const server = http.createServer(handle);
 
   return {
-    server, db, config, hub,
+    server, db, config, hub, handle,
     async listen(port = config.port) {
       await new Promise((resolve) => server.listen(port, resolve));
       return server.address().port;
