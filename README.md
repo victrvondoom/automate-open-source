@@ -60,6 +60,12 @@ No GitHub yet? Send signed sample events:
 node scripts/send-webhook.js --project 1 --secret <secret> --sample merged-pr --author octocat
 ```
 
+## Deploying
+
+**Demo (Vercel):** `api/index.js` and `vercel.json` deploy the app as a serverless function. Vercel has no persistent disk, so the SQLite database lives in `/tmp`, is seeded with the fictional demo data on cold start, and is lost when the instance is recycled. Treat sign-ups there as disposable, and live chat only reaches people served by the same instance.
+
+**Durable:** run `npm start` on any host with a persistent disk (Render, Fly.io, a VPS) with `DB_PATH` on that disk and `COOKIE_SECURE=1` behind HTTPS. Run a single process; the live-chat hub and rate limiter are in-memory.
+
 ## Security notes
 
 - Passwords use scrypt with a per-user salt. Sessions are random tokens stored hashed, in `HttpOnly; SameSite=Lax` cookies.
